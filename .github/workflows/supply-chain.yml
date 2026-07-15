@@ -41,7 +41,7 @@ jobs:
 
       # ---- Scan : casse si CRITICAL corrigeable ----
       - name: Scan (Grype) — gate sur CRITICAL
-        uses: anchore/scan-action@v4
+        uses: anchore/scan-action@v7
         with:
           image: ${{ env.IMAGE }}:${{ github.sha }}
           fail-build: true
