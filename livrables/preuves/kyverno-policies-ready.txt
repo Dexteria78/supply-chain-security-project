@@ -1,0 +1,5 @@
+NAME                             ADMISSION   BACKGROUND   READY   AGE   MESSAGE
+allowed-registries               true        true         True    4s    Ready
+disallow-latest-tag              true        true         True    4s    Ready
+require-provenance-attestation   true        false        True    4s    Ready
+verify-image-signature           true        false        True    4s    Ready

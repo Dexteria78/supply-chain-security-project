@@ -1,0 +1,7 @@
+Signature locale par clé:
+sha256:c3c26b30ff58750eab5b747ad11f9d1d7f8a98338b529a43046dad06b59fe199
+Attestation SBOM:
+https://spdx.dev/Document
+Attestation provenance:
+https://slsa.dev/provenance/v0.2
+local:Dexteria78

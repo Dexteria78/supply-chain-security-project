@@ -1,0 +1,1 @@
+ghcr.io/dexteria78/scs-demo-app@sha256:384f9acf460a14d9c3f4b617f1e405532be19d86580b0e62dd89f2cdac573e4a

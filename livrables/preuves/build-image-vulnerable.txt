@@ -1,0 +1,99 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  9.728kB
+Step 1/15 : FROM python:3.12-slim AS builder
+3.12-slim: Pulling from library/python
+Digest: sha256:c3d81d25b3154142b0b42eb1e61300024426268edeb5b5a26dd7ddf64d9daf28
+Status: Image is up to date for python:3.12-slim
+ ---> 25c5b8011a34
+Step 2/15 : WORKDIR /app
+ ---> Using cache
+ ---> 6f66f0ce5197
+Step 3/15 : ENV PIP_NO_CACHE_DIR=1 PYTHONDONTWRITEBYTECODE=1
+ ---> Using cache
+ ---> 277b94f69251
+Step 4/15 : COPY requirements.txt .
+ ---> 354ce430e018
+Step 5/15 : RUN python -m venv /opt/venv  && /opt/venv/bin/pip install --upgrade pip  && /opt/venv/bin/pip install -r requirements.txt
+ ---> Running in 79e15c7701db
+Requirement already satisfied: pip in /opt/venv/lib/python3.12/site-packages (25.0.1)
+Collecting pip
+  Downloading pip-26.1.2-py3-none-any.whl.metadata (4.6 kB)
+Downloading pip-26.1.2-py3-none-any.whl (1.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 63.8 MB/s eta 0:00:00
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 25.0.1
+    Uninstalling pip-25.0.1:
+      Successfully uninstalled pip-25.0.1
+Successfully installed pip-26.1.2
+Collecting Flask==2.0.1 (from -r requirements.txt (line 1))
+  Downloading Flask-2.0.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting prometheus-client==0.20.0 (from -r requirements.txt (line 2))
+  Downloading prometheus_client-0.20.0-py3-none-any.whl.metadata (1.8 kB)
+Collecting gunicorn==22.0.0 (from -r requirements.txt (line 3))
+  Downloading gunicorn-22.0.0-py3-none-any.whl.metadata (4.4 kB)
+Collecting Werkzeug>=2.0 (from Flask==2.0.1->-r requirements.txt (line 1))
+  Downloading werkzeug-3.1.8-py3-none-any.whl.metadata (4.0 kB)
+Collecting Jinja2>=3.0 (from Flask==2.0.1->-r requirements.txt (line 1))
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting itsdangerous>=2.0 (from Flask==2.0.1->-r requirements.txt (line 1))
+  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting click>=7.1.2 (from Flask==2.0.1->-r requirements.txt (line 1))
+  Downloading click-8.4.2-py3-none-any.whl.metadata (2.6 kB)
+Collecting packaging (from gunicorn==22.0.0->-r requirements.txt (line 3))
+  Downloading packaging-26.2-py3-none-any.whl.metadata (3.5 kB)
+Collecting MarkupSafe>=2.0 (from Jinja2>=3.0->Flask==2.0.1->-r requirements.txt (line 1))
+  Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading Flask-2.0.1-py3-none-any.whl (94 kB)
+Downloading prometheus_client-0.20.0-py3-none-any.whl (54 kB)
+Downloading gunicorn-22.0.0-py3-none-any.whl (84 kB)
+Downloading click-8.4.2-py3-none-any.whl (119 kB)
+Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading werkzeug-3.1.8-py3-none-any.whl (226 kB)
+Downloading packaging-26.2-py3-none-any.whl (100 kB)
+Installing collected packages: prometheus-client, packaging, MarkupSafe, itsdangerous, click, Werkzeug, Jinja2, gunicorn, Flask
+
+Successfully installed Flask-2.0.1 Jinja2-3.1.6 MarkupSafe-3.0.3 Werkzeug-3.1.8 click-8.4.2 gunicorn-22.0.0 itsdangerous-2.2.0 packaging-26.2 prometheus-client-0.20.0
+ ---> Removed intermediate container 79e15c7701db
+ ---> dc60bf23eb1c
+Step 6/15 : FROM python:3.12-slim AS runtime
+3.12-slim: Pulling from library/python
+Digest: sha256:c3d81d25b3154142b0b42eb1e61300024426268edeb5b5a26dd7ddf64d9daf28
+Status: Image is up to date for python:3.12-slim
+ ---> 25c5b8011a34
+Step 7/15 : ENV PATH="/opt/venv/bin:$PATH"     PYTHONUNBUFFERED=1     PORT=8080     APP_VERSION=1.0.0
+ ---> Using cache
+ ---> fcb84bdf6aa9
+Step 8/15 : RUN useradd --create-home --uid 10001 appuser
+ ---> Using cache
+ ---> 95b4f628c9c2
+Step 9/15 : WORKDIR /app
+ ---> Using cache
+ ---> a25ec6d5b632
+Step 10/15 : COPY --from=builder /opt/venv /opt/venv
+ ---> 0c6102338d15
+Step 11/15 : COPY app.py .
+ ---> 47905b9f45d9
+Step 12/15 : USER appuser
+ ---> Running in 04ce00bf24d3
+ ---> Removed intermediate container 04ce00bf24d3
+ ---> 80e2a078a2e5
+Step 13/15 : EXPOSE 8080
+ ---> Running in 366dcd17c532
+ ---> Removed intermediate container 366dcd17c532
+ ---> a52ed19a800a
+Step 14/15 : HEALTHCHECK --interval=30s --timeout=3s --start-period=5s   CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8080/health').status==200 else 1)"
+ ---> Running in cd30ebcd87fe
+ ---> Removed intermediate container cd30ebcd87fe
+ ---> 7a676d624a0d
+Step 15/15 : CMD ["gunicorn", "--bind", "0.0.0.0:8080", "--workers", "2", "app:app"]
+ ---> Running in 03b831ba158e
+ ---> Removed intermediate container 03b831ba158e
+ ---> 68879d9391eb
+Successfully built 68879d9391eb
+Successfully tagged ghcr.io/dexteria78/scs-demo-app:vuln

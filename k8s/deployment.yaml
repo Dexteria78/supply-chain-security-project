@@ -1,6 +1,5 @@
 # Déploiement de l'app — À DÉPLOYER PAR DIGEST (pas par tag).
-# ➜ Remplacez l'image ci-dessous par VOTRE digest signé (sortie de `echo $DIGEST` au Lab 0/2).
-#    ex : ghcr.io/<votre-user>/scs-demo-app@sha256:abcd1234...
+# Image produite, scannée, signée et attestée par le workflow supply-chain sur main.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -17,7 +16,7 @@ spec:
     spec:
       containers:
         - name: app
-          image: ghcr.io/<votre-user>/scs-demo-app@sha256:REMPLACEZ_PAR_VOTRE_DIGEST
+          image: ghcr.io/dexteria78/scs-demo-app@sha256:891bfdc082cc54324b0c39bce1766c35a8e8e76061f344ad8ae24b1fa175135a
           ports:
             - containerPort: 8080
           readinessProbe:
@@ -31,11 +30,20 @@ spec:
           resources:
             requests: { cpu: "50m", memory: "64Mi" }
             limits: { cpu: "250m", memory: "128Mi" }
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
           securityContext:
             runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
             capabilities: { drop: ["ALL"] }
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 32Mi
 ---
 apiVersion: v1
 kind: Service

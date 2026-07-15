@@ -23,6 +23,7 @@ spec:
         any:
           - resources:
               kinds: [Pod]
+              namespaces: [app]
       verifyImages:
         - imageReferences:
             - "ghcr.io/dexteria78/scs-demo-app*"

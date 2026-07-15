@@ -1,0 +1,10 @@
+Run: https://github.com/Dexteria78/supply-chain-security-project/actions/runs/29398688063
+Image: ghcr.io/dexteria78/scs-demo-app@sha256:891bfdc082cc54324b0c39bce1766c35a8e8e76061f344ad8ae24b1fa175135a
+Signature keyless: OK
+https://github.com/Dexteria78/supply-chain-security-project/.github/workflows/supply-chain.yml@refs/heads/main
+https://token.actions.githubusercontent.com
+Attestation SBOM CycloneDX: OK
+https://cyclonedx.org/bom
+Attestation provenance: OK
+https://slsa.dev/provenance/v0.2
+https://github.com/Dexteria78/supply-chain-security-project/.github/workflows/supply-chain.yml@refs/heads/main

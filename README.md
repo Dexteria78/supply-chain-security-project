@@ -88,3 +88,19 @@ supply-chain-security-project/
 > **Voies d'exécution :** tout tourne **en local** (Docker + `kind` ou `k3s`), *aucun cloud requis*.
 > Une variante **Azure** (AKS + Azure Container Registry + politiques) est indiquée en encart pour
 > les groupes disposant de la licence Student.
+
+## Implémentation du fork Dexteria78
+
+Le POC final utilise une signature keyless GitHub Actions et déploie l'image uniquement par digest.
+
+```bash
+scripts/verify-supply-chain.sh  # signature + SBOM + provenance
+scripts/setup-demo.sh           # kind + Kyverno + cas nominal
+scripts/run-attacks.sh          # 4 refus attendus
+scripts/cleanup-demo.sh
+```
+
+Les livrables sont dans [`livrables/rapport.md`](livrables/rapport.md),
+[`livrables/threat-model.md`](livrables/threat-model.md) et
+[`livrables/PLAN-DEMO.md`](livrables/PLAN-DEMO.md). Les preuves brutes sont indexées dans
+[`livrables/preuves/README.md`](livrables/preuves/README.md).

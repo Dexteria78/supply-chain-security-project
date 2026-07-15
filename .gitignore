@@ -24,3 +24,7 @@ evaluation/qcm-corrige.md
 # Divers
 .env
 *.log
+
+# État local Graphify (les rapports/graphes restent versionnés)
+graphify-out/.graphify_*
+graphify-out/cache/

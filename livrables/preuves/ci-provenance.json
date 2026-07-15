@@ -1,0 +1,17 @@
+{
+  "buildType": "https://github.com/actions/runner/v1",
+  "builder": {
+    "id": "https://github.com/Dexteria78/supply-chain-security-project/.github/workflows/supply-chain.yml@refs/heads/main"
+  },
+  "invocation": {
+    "configSource": {
+      "uri": "git+https://github.com/Dexteria78/supply-chain-security-project",
+      "digest": {
+        "sha1": "017607c927808c37fc1b7d0a58c13e5825a46bc2"
+      }
+    }
+  },
+  "metadata": {
+    "buildStartedOn": "2026-07-15T09:50:21+02:00"
+  }
+}
