@@ -1,0 +1,10 @@
+Error from server: admission webhook "mutate.kyverno.svc-fail" denied the request:
+
+resource Pod/app/pirate was blocked due to the following policies
+
+require-provenance-attestation:
+  verifier-provenance: 'image attestations verification failed, verifiedCount: 0,
+    requiredCount: 1, error: no matching attestations: '
+verify-image-signature:
+  verifier-signature-cosign: 'failed to verify image ghcr.io/dexteria78/scs-demo-app@sha256:384f9acf460a14d9c3f4b617f1e405532be19d86580b0e62dd89f2cdac573e4a:
+    .attestors[0].entries[0].keyless: no signatures found'

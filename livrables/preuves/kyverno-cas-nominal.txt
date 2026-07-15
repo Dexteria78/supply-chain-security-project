@@ -1,0 +1,7 @@
+NAME                            READY   STATUS        RESTARTS      AGE   IP            NODE         NOMINATED NODE   READINESS GATES
+scs-demo-app-85bf94d977-q7nnj   1/1     Running       0             12s   10.244.1.9    scs-worker   <none>           <none>
+scs-demo-app-85bf94d977-xw5cm   1/1     Running       0             6s    10.244.1.10   scs-worker   <none>           <none>
+scs-demo-app-db898bff6-7kkl8    0/1     Terminating   3 (14s ago)   58s   10.244.1.8    scs-worker   <none>           <none>
+{"status":"ok","version":"1.0.0"}
+{"status":"ok","version":"1.0.0"}
+{"status":"ok","version":"1.0.0"}

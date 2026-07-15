@@ -1,0 +1,68 @@
+
+Verification for ghcr.io/dexteria78/scs-demo-app@sha256:891bfdc082cc54324b0c39bce1766c35a8e8e76061f344ad8ae24b1fa175135a --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The code-signing certificate was verified using trusted certificate authority certificates
+[
+  {
+    "digest": "sha256:891bfdc082cc54324b0c39bce1766c35a8e8e76061f344ad8ae24b1fa175135a",
+    "subject": "https://github.com/Dexteria78/supply-chain-security-project/.github/workflows/supply-chain.yml@refs/heads/main",
+    "issuer": "https://token.actions.githubusercontent.com"
+  }
+]
+
+Verification for ghcr.io/dexteria78/scs-demo-app@sha256:891bfdc082cc54324b0c39bce1766c35a8e8e76061f344ad8ae24b1fa175135a --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The code-signing certificate was verified using trusted certificate authority certificates
+Certificate subject: https://github.com/Dexteria78/supply-chain-security-project/.github/workflows/supply-chain.yml@refs/heads/main
+Certificate issuer URL: https://token.actions.githubusercontent.com
+GitHub Workflow Trigger: push
+GitHub Workflow SHA: 017607c927808c37fc1b7d0a58c13e5825a46bc2
+GitHub Workflow Name: supply-chain
+GitHub Workflow Repository: Dexteria78/supply-chain-security-project
+GitHub Workflow Ref: refs/heads/main
+{
+  "predicateType": "https://cyclonedx.org/bom",
+  "subject": [
+    {
+      "name": "ghcr.io/dexteria78/scs-demo-app",
+      "digest": {
+        "sha256": "891bfdc082cc54324b0c39bce1766c35a8e8e76061f344ad8ae24b1fa175135a"
+      }
+    }
+  ]
+}
+
+Verification for ghcr.io/dexteria78/scs-demo-app@sha256:891bfdc082cc54324b0c39bce1766c35a8e8e76061f344ad8ae24b1fa175135a --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The code-signing certificate was verified using trusted certificate authority certificates
+Certificate subject: https://github.com/Dexteria78/supply-chain-security-project/.github/workflows/supply-chain.yml@refs/heads/main
+Certificate issuer URL: https://token.actions.githubusercontent.com
+GitHub Workflow Trigger: push
+GitHub Workflow SHA: 017607c927808c37fc1b7d0a58c13e5825a46bc2
+GitHub Workflow Name: supply-chain
+GitHub Workflow Repository: Dexteria78/supply-chain-security-project
+GitHub Workflow Ref: refs/heads/main
+{
+  "predicateType": "https://slsa.dev/provenance/v0.2",
+  "builder": {
+    "id": "https://github.com/Dexteria78/supply-chain-security-project/.github/workflows/supply-chain.yml@refs/heads/main"
+  },
+  "source": {
+    "uri": "git+https://github.com/Dexteria78/supply-chain-security-project",
+    "digest": {
+      "sha1": "017607c927808c37fc1b7d0a58c13e5825a46bc2"
+    }
+  }
+}
+📦 Supply Chain Security Related artifacts for an image: ghcr.io/dexteria78/scs-demo-app@sha256:891bfdc082cc54324b0c39bce1766c35a8e8e76061f344ad8ae24b1fa175135a
+└── 🔐 Signatures for an image tag: ghcr.io/dexteria78/scs-demo-app:sha256-891bfdc082cc54324b0c39bce1766c35a8e8e76061f344ad8ae24b1fa175135a.sig
+   └── 🍒 sha256:d4e437a1d49baf77cc7346eb5088d9a337da1ee5f271fbf02040901aee6b950e
+└── 💾 Attestations for an image tag: ghcr.io/dexteria78/scs-demo-app:sha256-891bfdc082cc54324b0c39bce1766c35a8e8e76061f344ad8ae24b1fa175135a.att
+   ├── 🍒 sha256:9c3a1aa8858de8584f30073054c3c095a932820c34a29d2e74e10cdd9b133a69
+   └── 🍒 sha256:e1cdedfd336c3abeee79eb5ee91d7e8cf3461a1066cbab021306fea5f88ae119

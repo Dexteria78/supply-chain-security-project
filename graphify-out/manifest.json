@@ -1,0 +1,282 @@
+{
+  "app/app.py": {
+    "mtime": 1784100436.2552183,
+    "ast_hash": "844d5b93b255b92af6468d31a13ec139",
+    "semantic_hash": "844d5b93b255b92af6468d31a13ec139"
+  },
+  "app/test_app.py": {
+    "mtime": 1784100436.2552502,
+    "ast_hash": "4fd2ad0e61456d28e843bb20a37069cd",
+    "semantic_hash": "4fd2ad0e61456d28e843bb20a37069cd"
+  },
+  "docs/generate_consigne_docx.py": {
+    "mtime": 1784100436.255613,
+    "ast_hash": "a06a928844674e8b5150c307434b378b",
+    "semantic_hash": "a06a928844674e8b5150c307434b378b"
+  },
+  "docs/slides/generate_cours_slides.py": {
+    "mtime": 1784100436.2556736,
+    "ast_hash": "58d8271b19b744c5600dccab2d208af4",
+    "semantic_hash": "58d8271b19b744c5600dccab2d208af4"
+  },
+  "docs/slides/generate_slides.py": {
+    "mtime": 1784100436.2559094,
+    "ast_hash": "24cfff478f494a8dcbe3148b36e1a465",
+    "semantic_hash": "24cfff478f494a8dcbe3148b36e1a465"
+  },
+  ".github/workflows/supply-chain.yml": {
+    "mtime": 1784102127.4494574,
+    "ast_hash": "21a2d60142550177f21a4f72f4cccce8",
+    "semantic_hash": "21a2d60142550177f21a4f72f4cccce8"
+  },
+  ".grype.yaml": {
+    "mtime": 1784100436.2550857,
+    "ast_hash": "268bfce6e8adc99b3edac63935934af7",
+    "semantic_hash": "268bfce6e8adc99b3edac63935934af7"
+  },
+  "README.md": {
+    "mtime": 1784102127.4562335,
+    "ast_hash": "52a3def7395d4c05e836082519f82a23",
+    "semantic_hash": "52a3def7395d4c05e836082519f82a23"
+  },
+  "app/requirements.txt": {
+    "mtime": 1784100860.9497924,
+    "ast_hash": "f75d6b652d5bc37512c2e685073ce2c1",
+    "semantic_hash": "f75d6b652d5bc37512c2e685073ce2c1"
+  },
+  "cluster/kind-config.yaml": {
+    "mtime": 1784100436.2552502,
+    "ast_hash": "941153e52a4a38f2ae56296893d1cb1f",
+    "semantic_hash": "941153e52a4a38f2ae56296893d1cb1f"
+  },
+  "docs/00-presentation-projet.md": {
+    "mtime": 1784100436.2553506,
+    "ast_hash": "79217875ffe36492beb4adfc45690323",
+    "semantic_hash": "79217875ffe36492beb4adfc45690323"
+  },
+  "docs/01-prerequis-setup.md": {
+    "mtime": 1784100436.2554035,
+    "ast_hash": "3af83bac36fe4adc9812c633d617954f",
+    "semantic_hash": "3af83bac36fe4adc9812c633d617954f"
+  },
+  "docs/02-planning-3-jours.md": {
+    "mtime": 1784100436.2554035,
+    "ast_hash": "b4a290dc52b563821d6cb1d2e9f2c520",
+    "semantic_hash": "b4a290dc52b563821d6cb1d2e9f2c520"
+  },
+  "docs/03-livrables-evaluation.md": {
+    "mtime": 1784100436.2554734,
+    "ast_hash": "0dfa80ca9bd315dd2e8e4a25ec7b6be4",
+    "semantic_hash": "0dfa80ca9bd315dd2e8e4a25ec7b6be4"
+  },
+  "docs/architecture.md": {
+    "mtime": 1784100436.25551,
+    "ast_hash": "4bc3a116834a0bb0d162c06f095f5791",
+    "semantic_hash": "4bc3a116834a0bb0d162c06f095f5791"
+  },
+  "docs/slides/README.md": {
+    "mtime": 1784100436.255613,
+    "ast_hash": "51024639385d2705be2c80ec994278c1",
+    "semantic_hash": "51024639385d2705be2c80ec994278c1"
+  },
+  "evaluation/grille-rapport.md": {
+    "mtime": 1784100436.2559433,
+    "ast_hash": "37aa9abc4b46cc74efac9ce52017f475",
+    "semantic_hash": "37aa9abc4b46cc74efac9ce52017f475"
+  },
+  "evaluation/grille-soutenance.md": {
+    "mtime": 1784100436.2559729,
+    "ast_hash": "cf5cc216f66651ea1ece38df37f267b9",
+    "semantic_hash": "cf5cc216f66651ea1ece38df37f267b9"
+  },
+  "k8s/deployment.yaml": {
+    "mtime": 1784102127.4563184,
+    "ast_hash": "bacd06cc7f53d998281074f156fde577",
+    "semantic_hash": "bacd06cc7f53d998281074f156fde577"
+  },
+  "labs/lab0-setup.md": {
+    "mtime": 1784100436.2559729,
+    "ast_hash": "bbef1f862bbe9fe101e8f2817a4bbb07",
+    "semantic_hash": "bbef1f862bbe9fe101e8f2817a4bbb07"
+  },
+  "labs/lab1-build-sbom.md": {
+    "mtime": 1784100436.2560756,
+    "ast_hash": "73cec48ef1418b9b13494efcaa3d0fd0",
+    "semantic_hash": "73cec48ef1418b9b13494efcaa3d0fd0"
+  },
+  "labs/lab2-sign-attest.md": {
+    "mtime": 1784100436.256133,
+    "ast_hash": "430d3ee56676b7c63770a6ddb59a5139",
+    "semantic_hash": "430d3ee56676b7c63770a6ddb59a5139"
+  },
+  "labs/lab3-cluster-admission.md": {
+    "mtime": 1784100436.256133,
+    "ast_hash": "71989fbc8a441ccf0f3f19fa815e2bc3",
+    "semantic_hash": "71989fbc8a441ccf0f3f19fa815e2bc3"
+  },
+  "labs/lab4-attaque-defense.md": {
+    "mtime": 1784100436.256133,
+    "ast_hash": "30ae6f82b167fd24f000f91635b27255",
+    "semantic_hash": "30ae6f82b167fd24f000f91635b27255"
+  },
+  "labs/lab5-ci-bout-en-bout.md": {
+    "mtime": 1784100436.2562282,
+    "ast_hash": "01f31ccde8fc0cc18764350ad7b0a434",
+    "semantic_hash": "01f31ccde8fc0cc18764350ad7b0a434"
+  },
+  "livrables/TEMPLATE-rapport.md": {
+    "mtime": 1784100436.2562282,
+    "ast_hash": "b2261ef488401498f0b129d919dc7332",
+    "semantic_hash": "b2261ef488401498f0b129d919dc7332"
+  },
+  "livrables/TEMPLATE-threat-model.md": {
+    "mtime": 1784100436.2562747,
+    "ast_hash": "51e4e20873f46a9ca498629111aa5690",
+    "semantic_hash": "51e4e20873f46a9ca498629111aa5690"
+  },
+  "policies/kyverno/01-allowed-registries.yaml": {
+    "mtime": 1784102127.4563184,
+    "ast_hash": "764a73e6f468b73eab31594d0eb503b4",
+    "semantic_hash": "764a73e6f468b73eab31594d0eb503b4"
+  },
+  "policies/kyverno/02-disallow-latest.yaml": {
+    "mtime": 1784102127.4563184,
+    "ast_hash": "7c842943cd6aedd520eeea1552f459de",
+    "semantic_hash": "7c842943cd6aedd520eeea1552f459de"
+  },
+  "policies/kyverno/03-verify-signature.yaml": {
+    "mtime": 1784102127.4563184,
+    "ast_hash": "393423fdd29b737a5f763d733f1f8dad",
+    "semantic_hash": "393423fdd29b737a5f763d733f1f8dad"
+  },
+  "policies/kyverno/04-require-provenance.yaml": {
+    "mtime": 1784102127.4563184,
+    "ast_hash": "19d18648ceac3075f2bbe01d41d48d9f",
+    "semantic_hash": "19d18648ceac3075f2bbe01d41d48d9f"
+  },
+  "livrables/preuves/ci-provenance.json": {
+    "mtime": 1784102127.4603915,
+    "ast_hash": "45e5334f3237179b8cc8a0bf55532296",
+    "semantic_hash": "45e5334f3237179b8cc8a0bf55532296"
+  },
+  "scripts/cleanup-demo.sh": {
+    "mtime": 1784102127.4612117,
+    "ast_hash": "0aee6c4b7fd308e4de1251b7b8e3ff94",
+    "semantic_hash": "0aee6c4b7fd308e4de1251b7b8e3ff94"
+  },
+  "scripts/run-attacks.sh": {
+    "mtime": 1784102127.4612556,
+    "ast_hash": "8a626210fd428c92674933c5fceb0a3b",
+    "semantic_hash": "8a626210fd428c92674933c5fceb0a3b"
+  },
+  "scripts/setup-demo.sh": {
+    "mtime": 1784102127.4613373,
+    "ast_hash": "d7c0d5c81011d4d6f6b6a141de3f36f1",
+    "semantic_hash": "d7c0d5c81011d4d6f6b6a141de3f36f1"
+  },
+  "scripts/verify-supply-chain.sh": {
+    "mtime": 1784102127.461382,
+    "ast_hash": "7dbad946f2f2c5b7fc51245f17787d1e",
+    "semantic_hash": "7dbad946f2f2c5b7fc51245f17787d1e"
+  },
+  "livrables/PLAN-DEMO.md": {
+    "mtime": 1784102127.460159,
+    "ast_hash": "4d095358ad6bd7e7a88f5ccd79ec9598",
+    "semantic_hash": "4d095358ad6bd7e7a88f5ccd79ec9598"
+  },
+  "livrables/image-digest.txt": {
+    "mtime": 1784102127.460191,
+    "ast_hash": "7c279fad30000b6c7a3fafac6f372f6b",
+    "semantic_hash": "7c279fad30000b6c7a3fafac6f372f6b"
+  },
+  "livrables/preuves/README.md": {
+    "mtime": 1784102127.460191,
+    "ast_hash": "dcf4b95d9607621693f9ef610ed94fb6",
+    "semantic_hash": "dcf4b95d9607621693f9ef610ed94fb6"
+  },
+  "livrables/preuves/build-image-vulnerable.txt": {
+    "mtime": 1784102127.4602723,
+    "ast_hash": "00bd63d9383aadd470b57a3fc5680abc",
+    "semantic_hash": "00bd63d9383aadd470b57a3fc5680abc"
+  },
+  "livrables/preuves/ci-keyless-summary.txt": {
+    "mtime": 1784102127.460331,
+    "ast_hash": "5f66e113cf4510fca54eaa1b65d1ee44",
+    "semantic_hash": "5f66e113cf4510fca54eaa1b65d1ee44"
+  },
+  "livrables/preuves/ci-verification-complete.txt": {
+    "mtime": 1784102127.460448,
+    "ast_hash": "f3d09895098b079c3c7b478d3f8062be",
+    "semantic_hash": "f3d09895098b079c3c7b478d3f8062be"
+  },
+  "livrables/preuves/cosign-local-summary.txt": {
+    "mtime": 1784102127.4604933,
+    "ast_hash": "cb01c00d47080dfe53392111e6e1e3b1",
+    "semantic_hash": "cb01c00d47080dfe53392111e6e1e3b1"
+  },
+  "livrables/preuves/kyverno-cas-nominal.txt": {
+    "mtime": 1784102127.4605367,
+    "ast_hash": "2cc97e61f67f18dcfc20a049cc8b2fe6",
+    "semantic_hash": "2cc97e61f67f18dcfc20a049cc8b2fe6"
+  },
+  "livrables/preuves/kyverno-latest.txt": {
+    "mtime": 1784102141.1870565,
+    "ast_hash": "44778500943183c3193ccda72dcde637",
+    "semantic_hash": "44778500943183c3193ccda72dcde637"
+  },
+  "livrables/preuves/kyverno-policies-ready.txt": {
+    "mtime": 1784102127.4606237,
+    "ast_hash": "b4a4ddddfa8a3db174a3a550513ab7c7",
+    "semantic_hash": "b4a4ddddfa8a3db174a3a550513ab7c7"
+  },
+  "livrables/preuves/kyverno-registry.txt": {
+    "mtime": 1784102141.150056,
+    "ast_hash": "842bd654a974148150f9c5457c83269c",
+    "semantic_hash": "842bd654a974148150f9c5457c83269c"
+  },
+  "livrables/preuves/kyverno-tampered.txt": {
+    "mtime": 1784102141.1110554,
+    "ast_hash": "f51e7de5280326b72d63ad127a06aca6",
+    "semantic_hash": "f51e7de5280326b72d63ad127a06aca6"
+  },
+  "livrables/preuves/kyverno-unsigned.txt": {
+    "mtime": 1784102140.336042,
+    "ast_hash": "07257764834eab7ad0b6180878b33d4e",
+    "semantic_hash": "07257764834eab7ad0b6180878b33d4e"
+  },
+  "livrables/preuves/scan-image-saine.txt": {
+    "mtime": 1784102127.4608397,
+    "ast_hash": "f228961128d59256f8ca6eeebab6444f",
+    "semantic_hash": "f228961128d59256f8ca6eeebab6444f"
+  },
+  "livrables/preuves/scan-image-vulnerable.txt": {
+    "mtime": 1784102127.4608934,
+    "ast_hash": "766b751b594c4e42828ef29d626299f3",
+    "semantic_hash": "766b751b594c4e42828ef29d626299f3"
+  },
+  "livrables/preuves/versions-outils.txt": {
+    "mtime": 1784102127.4609349,
+    "ast_hash": "42803143ee76e37a463501d914654ab1",
+    "semantic_hash": "42803143ee76e37a463501d914654ab1"
+  },
+  "livrables/rapport.md": {
+    "mtime": 1784102127.4610193,
+    "ast_hash": "06f1a2852b65583e25399938fd5af5f8",
+    "semantic_hash": "06f1a2852b65583e25399938fd5af5f8"
+  },
+  "livrables/tampered-digest.txt": {
+    "mtime": 1784102127.4610646,
+    "ast_hash": "cddb565949fcdee06d178eda338f08a4",
+    "semantic_hash": "cddb565949fcdee06d178eda338f08a4"
+  },
+  "livrables/threat-model.md": {
+    "mtime": 1784102127.4611244,
+    "ast_hash": "be1c045b1fe676f768d703260fc57544",
+    "semantic_hash": "be1c045b1fe676f768d703260fc57544"
+  },
+  "livrables/unsigned-digest.txt": {
+    "mtime": 1784102127.4611635,
+    "ast_hash": "85eeb0c65fbfde4aa86818fb846477a1",
+    "semantic_hash": "85eeb0c65fbfde4aa86818fb846477a1"
+  }
+}
