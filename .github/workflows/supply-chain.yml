@@ -29,32 +29,33 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build & push image (récupère le digest)
-        id: build
-        uses: docker/build-push-action@v6
-        with:
-          context: ./app
-          push: true
-          tags: ${{ env.IMAGE }}:${{ github.sha }}
-
-      - name: Référence par digest
-        id: ref
-        run: echo "ref=${{ env.IMAGE }}@${{ steps.build.outputs.digest }}" >> "$GITHUB_OUTPUT"
+      - name: Build local de l'image
+        run: docker build --pull -t "${IMAGE}:${GITHUB_SHA}" ./app
 
       # ---- SBOM ----
       - name: Install Syft
         uses: anchore/sbom-action/download-syft@v0
       - name: Generate SBOM (SPDX)
-        run: syft "${{ steps.ref.outputs.ref }}" -o spdx-json > sbom.spdx.json
+        run: syft "${IMAGE}:${GITHUB_SHA}" -o spdx-json=sbom.spdx.json
 
       # ---- Scan : casse si CRITICAL corrigeable ----
       - name: Scan (Grype) — gate sur CRITICAL
         uses: anchore/scan-action@v4
         with:
-          image: ${{ steps.ref.outputs.ref }}
+          image: ${{ env.IMAGE }}:${{ github.sha }}
           fail-build: true
           severity-cutoff: critical
           only-fixed: true
+
+      # Le push n'arrive qu'après la gate : une image critique n'est pas publiée.
+      - name: Push et référence immuable
+        id: ref
+        shell: bash
+        run: |
+          docker push "${IMAGE}:${GITHUB_SHA}"
+          REF=$(docker inspect --format='{{index .RepoDigests 0}}' "${IMAGE}:${GITHUB_SHA}")
+          echo "ref=${REF}" >> "$GITHUB_OUTPUT"
+          echo "${REF}" > image-digest.txt
 
       # ---- Signature keyless ----
       - name: Install cosign
@@ -73,24 +74,80 @@ jobs:
       # ---- Attestation de provenance SLSA ----
       - name: Génère la provenance
         run: |
-          cat > provenance.json <<EOF
-          {
-            "buildType": "https://github.com/actions/runner/v1",
-            "builder": { "id": "${{ github.server_url }}/${{ github.repository }}/.github/workflows/supply-chain.yml@${{ github.ref }}" },
-            "invocation": {
-              "configSource": {
-                "uri": "git+${{ github.server_url }}/${{ github.repository }}",
-                "digest": { "sha1": "${{ github.sha }}" }
-              }
-            }
-          }
-          EOF
+          jq -n \
+            --arg builder "${{ github.server_url }}/${{ github.repository }}/.github/workflows/supply-chain.yml@${{ github.ref }}" \
+            --arg uri "git+${{ github.server_url }}/${{ github.repository }}" \
+            --arg sha "${{ github.sha }}" \
+            --arg started "${{ github.event.head_commit.timestamp }}" \
+            '{
+              buildType: "https://github.com/actions/runner/v1",
+              builder: {id: $builder},
+              invocation: {configSource: {uri: $uri, digest: {sha1: $sha}}},
+              metadata: {buildStartedOn: $started}
+            }' > provenance.json
       - name: Attest provenance (SLSA)
         run: |
           cosign attest --yes \
             --predicate provenance.json \
-            --type slsaprovenance \
+            --type slsaprovenance02 \
             "${{ steps.ref.outputs.ref }}"
+
+      - name: Vérifie signature et attestations
+        env:
+          IDENTITY: https://github.com/${{ github.repository }}/.github/workflows/supply-chain.yml@${{ github.ref }}
+          ISSUER: https://token.actions.githubusercontent.com
+        run: |
+          cosign verify \
+            --certificate-identity "$IDENTITY" \
+            --certificate-oidc-issuer "$ISSUER" \
+            "${{ steps.ref.outputs.ref }}" > verify-signature.json
+          cosign verify-attestation \
+            --certificate-identity "$IDENTITY" \
+            --certificate-oidc-issuer "$ISSUER" \
+            --type spdxjson \
+            "${{ steps.ref.outputs.ref }}" > verify-sbom.json
+          cosign verify-attestation \
+            --certificate-identity "$IDENTITY" \
+            --certificate-oidc-issuer "$ISSUER" \
+            --type slsaprovenance02 \
+            "${{ steps.ref.outputs.ref }}" > verify-provenance.json
+
+      - name: Archive les preuves
+        uses: actions/upload-artifact@v4
+        with:
+          name: supply-chain-evidence-${{ github.sha }}
+          path: |
+            image-digest.txt
+            sbom.spdx.json
+            provenance.json
+            verify-signature.json
+            verify-sbom.json
+            verify-provenance.json
+
+      # Images volontairement non signées, réservées aux scénarios Lab 4.
+      - name: Prépare les images d'attaque
+        run: |
+          docker build --pull \
+            --build-arg BUILD_MARKER="unsigned-${GITHUB_SHA}" \
+            -t "${IMAGE}:demo-unsigned-${GITHUB_SHA}" ./app
+          docker push "${IMAGE}:demo-unsigned-${GITHUB_SHA}"
+          docker inspect --format='{{index .RepoDigests 0}}' \
+            "${IMAGE}:demo-unsigned-${GITHUB_SHA}" > unsigned-digest.txt
+
+          docker build --pull \
+            --build-arg BUILD_MARKER="tampered-${GITHUB_SHA}" \
+            -t "${IMAGE}:demo-tampered-${GITHUB_SHA}" ./app
+          docker push "${IMAGE}:demo-tampered-${GITHUB_SHA}"
+          docker inspect --format='{{index .RepoDigests 0}}' \
+            "${IMAGE}:demo-tampered-${GITHUB_SHA}" > tampered-digest.txt
+
+      - name: Archive les digests de démo
+        uses: actions/upload-artifact@v4
+        with:
+          name: attack-fixtures-${{ github.sha }}
+          path: |
+            unsigned-digest.txt
+            tampered-digest.txt
 
       - name: Récapitulatif
         run: |
